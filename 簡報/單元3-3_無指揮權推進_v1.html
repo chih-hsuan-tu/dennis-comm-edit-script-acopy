@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>單元 3-3 無指揮權推進</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* 3-3 專用新元件（不動共用 styles.css） */
+/* 核心信念：兩個 bullet */
+.belief { background: #ECEFF7; border-radius: 6px; padding: 20px 34px; margin-bottom: 18px; }
+.belief ul { list-style: none; padding: 0; margin: 0; }
+.belief li { font-size: 25px; color: #3f3f3f; line-height: 1.55; padding-left: 24px; position: relative; margin-bottom: 8px; }
+.belief li:last-child { margin-bottom: 0; }
+.belief li::before { content: "▸"; position: absolute; left: 0; color: #002598; font-weight: 700; }
+/* 不要 vs 要：左紅右綠 */
+.dvr { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+.dvr .col { border-radius: 8px; padding: 24px 30px; }
+.dvr .dont { background: #FBEAEA; border: 1px solid #e6c0c0; }
+.dvr .do { background: #E8F5E9; border: 1px solid #c5e1c8; }
+.dvr .col .h { font-size: 27px; font-weight: 700; margin-bottom: 16px; }
+.dvr .dont .h { color: #C62828; }
+.dvr .do .h { color: #2E7D32; }
+.dvr .col ul { list-style: none; padding: 0; margin: 0; }
+.dvr .col li { font-size: 24px; color: #3f3f3f; line-height: 1.55; padding-left: 28px; position: relative; margin-bottom: 12px; }
+.dvr .col li:last-child { margin-bottom: 0; }
+.dvr .dont li::before { content: "✗"; position: absolute; left: 0; color: #C62828; font-weight: 700; }
+.dvr .do li::before { content: "✓"; position: absolute; left: 0; color: #2E7D32; font-weight: 700; }
+/* P3 BANT 放大卡片文字 */
+.p3 .tool-card-en { font-size: 25px; }
+.p3 .tool-card-desc { font-size: 25px; line-height: 1.5; }
+.p3 .tools-grid { margin-bottom: 0; }
+/* 黃底框 */
+.callout-gold { background: #FBF3DF; border-left: 8px solid #C49A36; padding: 18px 32px; border-radius: 4px; font-size: 25px; color: #1a1a1a; line-height: 1.55; }
+.callout-gold strong { color: #9A7A2E; }
+.p3 .callout-gold { margin-top: 22px; }
+/* P4 妖魔鬼怪：由上而下的框，平均分佈 */
+.p4 .avoid-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.p4 .avoid-list li { background: #fff; border: 1px solid #e0e6f0; border-left: 5px solid #C62828; border-radius: 6px; padding: 18px 28px; display: flex; align-items: center; gap: 20px; }
+.p4 .avoid-list .ax { color: #C62828; font-size: 28px; font-weight: 700; flex: 0 0 auto; }
+.p4 .avoid-list .ax-text { font-size: 27px; color: #1a1a1a; }
+/* 小字說明分 bullet */
+.sub-bullets { list-style: none; padding: 0; margin: 8px 0 0; }
+.sub-bullets li { position: relative; padding-left: 26px; font-size: 24px; color: #3f3f3f; line-height: 1.55; margin-bottom: 6px; }
+.sub-bullets li::before { content: "—"; position: absolute; left: 0; color: #002598; font-weight: 700; }
+/* note-quote 在這幾頁壓縮避免溢出 */
+.tight .note-quote { font-size: 24px; padding: 18px 32px; }
+.tight .steps-box { margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <div class="cover-num">單元 3-3</div>
+  <div class="cover-divider"></div>
+  <div class="cover-title">無指揮權推進<br>用專案管理框架，推動平行單位前進</div>
+  <div class="cover-author">林東慶｜資深策略顧問</div>
+</section>
+
+<!-- 2 為什麼專案管理式溝通重要 -->
+<section class="slide">
+  <div class="tab">為什麼這件事重要</div>
+  <h1 class="title">平行單位沒有指揮權，但專案還是要推進</h1>
+
+  <div class="def-label">核心信念</div>
+  <div class="belief">
+    <ul>
+      <li>你不是對方的主管，叫他做事沒用</li>
+      <li>只能靠專業框架，讓他「感受到」這件事的優先順序</li>
+    </ul>
+  </div>
+
+  <div class="dvr">
+    <div class="col dont">
+      <div class="h">不要做的事</div>
+      <ul>
+        <li>當倒楣鬼，一個人搖旗吶喊、用呼籲拜託大家</li>
+        <li>陷入「這是你的還是我的」意識形態爭吵，吵不出結果</li>
+      </ul>
+    </div>
+    <div class="col do">
+      <div class="h">該做的事</div>
+      <ul>
+        <li>拿出共同目標、專案範圍、時程、資源</li>
+        <li>用專案管理本來就有的規則來討論</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-quote" style="font-size:24px; padding:18px 32px; margin-top:22px;">
+    平行單位不是不講道理，而是還沒感受到「這件事該排在他更前面」。你的工作，就是讓他感受到。
+  </div>
+
+  <div class="page-num">2 / 9</div>
+</section>
+
+<!-- 3 BANT 四要素 -->
+<section class="slide p3">
+  <div class="tab">方法論</div>
+  <h1 class="title">專案管理在管什麼？BANT 四要素</h1>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-card-header">B　Budget</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">專案成本</div>
+        <div class="tool-card-desc">這個專案要花多少錢，誰買單，超出怎麼辦。</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-header">A　Authority</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">利害關係人（OBS）</div>
+        <div class="tool-card-desc">誰是決策者、誰是出力者、誰是受影響者，畫出組織圖。</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-header">N　Need</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">範疇（PBS／WBS）</div>
+        <div class="tool-card-desc">要交付什麼、不交付什麼，每一項工作的拆解清單。</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-header">T　Timeline</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">時程</div>
+        <div class="tool-card-desc">沒有時程，就不是一個專案。里程碑與優先序由此而來。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout-gold">這四個面向，是「妖魔鬼怪」出現時，<strong>你可以拉回來討論的具體議題。</strong></div>
+  <div class="page-num">3 / 9</div>
+</section>
+
+<!-- 4 跨部門妖魔鬼怪 -->
+<section class="slide p4">
+  <div class="tab">試想情境</div>
+  <h1 class="title">跨部門協作時，這些「妖魔鬼怪」是不是很常見</h1>
+
+  <ul class="avoid-list">
+    <li><div class="ax">✗</div><div class="ax-text">分工的時候，有人說「這不是我的工作」</div></li>
+    <li><div class="ax">✗</div><div class="ax-text">一遇到抱怨就開始落井下石、怪隊友</div></li>
+    <li><div class="ax">✗</div><div class="ax-text">不知道怎麼做，就找一群人來開會「大家一起想」</div></li>
+    <li><div class="ax">✗</div><div class="ax-text">意見不同就揚言找老闆（彷彿我跟老闆關係比較好）</div></li>
+    <li><div class="ax">✗</div><div class="ax-text">老愛說「我說過了」、把訊息埋在一堆對話裡</div></li>
+    <li><div class="ax">✗</div><div class="ax-text">私下跑去邀功、把功勞悄悄歸到自己身上</div></li>
+  </ul>
+
+  <div class="page-num">4 / 9</div>
+</section>
+
+<!-- 5 DACI 方法論 -->
+<section class="slide tight">
+  <div class="tab">方法論</div>
+  <h1 class="title">01｜DACI 決策框架　 — 誰有決策權，誰說了算</h1>
+
+  <div class="def-label">核心信念</div>
+  <div class="belief">
+    <ul>
+      <li>沒有明確的決策者，所有對話都只是意見，不是決策</li>
+      <li>平行單位推進，靠的是專案的決策模式，不是某個人的權威</li>
+    </ul>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-label">四種角色</div>
+    <ul class="steps-list">
+      <li><b>D　Driver 推進者</b>　負責推動決策流程，確保事情有人推</li>
+      <li><b>A　Approver 批准者</b>　擁有最終決策權，通常一人</li>
+      <li><b>C　Contributor 貢獻者</b>　提供專業意見或資訊，可以多人</li>
+      <li><b>I　Informed 知情者</b>　不參與決策，但需要被告知結果</li>
+    </ul>
+  </div>
+
+  <div class="note-quote">
+    重大議題卡住時，回到 DACI、回到指導委員會（PMO）去做決策。
+  </div>
+
+  <div class="page-num">5 / 9</div>
+</section>
+
+<!-- 6 Pre-Wire 方法論（原 P7） -->
+<section class="slide">
+  <div class="tab">方法論</div>
+  <h1 class="title">02｜Pre-Wire　 — 會議前先把關鍵人喬好</h1>
+
+  <div class="def-label">核心信念</div>
+  <div class="belief">
+    <ul>
+      <li>好的決策在會議室外就完成了，會議只是讓它正式發生</li>
+      <li>要降低會議數量、提高成功率，先做 Pre-Wire</li>
+    </ul>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-label">事前溝通五步驟</div>
+    <ul class="steps-list">
+      <li><b>1.</b>　列出所有利害關係人，誰可以讓這件事卡住</li>
+      <li><b>2.</b>　識別最關鍵的反對者，從最難說服的人開始</li>
+      <li><b>3.</b>　一對一對話：「下週要提一個提案，想先聽聽你的看法」（職級比你高的人，要花額外心力安排）</li>
+      <li><b>4.</b>　找出彼此的共同點與共同不同意的點，記錄下來</li>
+      <li><b>5.</b>　專案大會時呈現你的事前分析，大家都會感謝你做到這些</li>
+    </ul>
+  </div>
+
+  <div class="page-num">6 / 9</div>
+</section>
+
+<!-- 7 Decision Log（原 P9） -->
+<section class="slide tight">
+  <div class="tab">方法論</div>
+  <h1 class="title">03｜Decision Log　 — 好記憶不如爛筆頭</h1>
+
+  <div class="def-label">核心信念</div>
+  <div class="belief">
+    <ul>
+      <li>沒有指揮權時，你靠的是「記錄下大小事」</li>
+      <li>用群體的力量，作為你的指揮權</li>
+    </ul>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-label">Decision Log 不一定要完整會議紀錄</div>
+    <ul class="steps-list">
+      <li>記下日期、議題、討論結論就夠</li>
+      <li>不需要結構化到像正式會議紀錄，避免大家寫得小心翼翼</li>
+      <li>像航海日誌：發生什麼稍微記下來，十次會議後回頭看，幫你管理變更</li>
+    </ul>
+  </div>
+
+  <div class="note-quote">
+    一旦有人「我本來沒用心聽」「我要回來改」，Decision Log 就是你管理變更、守住共識的依據。
+  </div>
+
+  <div class="page-num">7 / 9</div>
+</section>
+
+<!-- 8 課後行動建議（原 P10） -->
+<section class="slide">
+  <div class="tab">課後行動建議</div>
+  <h1 class="title">下次聽到「這不是我的工作」，立刻打開這個開關</h1>
+
+  <ul class="action-list">
+    <li>
+      <div class="head">第一個反應　判斷他在討論什麼</div>
+      <ul class="sub-bullets">
+        <li>是時程？資源？範疇？還是其他？</li>
+        <li>把抽象的爭執，轉化回專案管理裡的具體面向</li>
+      </ul>
+    </li>
+    <li>
+      <div class="head">第二個反應　判斷是會議上還是私下講</div>
+      <ul class="sub-bullets">
+        <li>會議上講出來，立刻拿出專案管理框架做討論</li>
+        <li>私下來找你，很好，你們倆先把意見不同的點談清楚</li>
+      </ul>
+    </li>
+    <li>
+      <div class="head">第三個反應　卡住才升級</div>
+      <ul class="sub-bullets">
+        <li>真的做不出決策，再升級到指導委員會</li>
+        <li>不要每件事都升級，也不要永遠不升級</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="page-num">8 / 9</div>
+</section>
+
+<!-- 9 學習重點 -->
+<section class="slide">
+  <div class="tab">學習重點</div>
+  <h1 class="title">本單元的四個關鍵收斂</h1>
+
+  <ul class="bullets">
+    <li>平行單位推進，靠的是專業框架不是搖旗吶喊
+      <ul><li>BANT 四要素（Budget／Authority／Need／Timeline）是你的共同語言</li></ul>
+    </li>
+    <li>DACI 決策框架，讓每個議題都有明確的 D
+      <ul><li>D 是被授權拍板的人，A 只能有一個</li></ul>
+    </li>
+    <li>Pre-Wire：會議前先把關鍵人喬好，讓會議變成確認
+      <ul><li>事前找最可能反對的人，理解他的顧慮，回去修改提案再進會議</li></ul>
+    </li>
+    <li>Decision Log 是你在無指揮權下的指揮權
+      <ul><li>好記憶不如爛筆頭。記下大小事，用群體力量推動專案</li></ul>
+    </li>
+  </ul>
+
+  <div class="page-num">9 / 9</div>
+</section>
+
+</div>
+
+<script>
+function scaleStage() {
+  const stage = document.getElementById('stage');
+  const scale = Math.min(window.innerWidth / 1920, 1);
+  stage.style.transform = 'scale(' + scale + ')';
+  document.body.style.height = (stage.offsetHeight * scale) + 'px';
+}
+window.addEventListener('load', scaleStage);
+window.addEventListener('resize', scaleStage);
+document.fonts && document.fonts.ready.then(scaleStage);
+
+/* 嵌入遙控：審核頁用 postMessage 控制只顯示某一頁。正常開啟（無 ?embed）不受影響 */
+let embedMode = location.search.indexOf('embed') !== -1;
+function showOnly(page) {
+  embedMode = true;
+  const arr = Array.from(document.querySelectorAll('.slide'));
+  arr.forEach((s, i) => { s.style.display = (i === page - 1) ? '' : 'none'; });
+  scaleStage();
+}
+window.addEventListener('message', function (e) {
+  const d = e.data || {};
+  if (d.type === 'goto' && d.page) showOnly(d.page);
+});
+if (embedMode) window.addEventListener('load', function () { showOnly(1); });
+</script>
+</body>
+</html>

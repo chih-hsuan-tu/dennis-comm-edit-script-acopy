@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>單元 3-4 衝突管理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* 3-4 專用新元件（不動共用 styles.css） */
+.belief { background: #ECEFF7; border-radius: 6px; padding: 20px 34px; margin-bottom: 18px; }
+.belief ul { list-style: none; padding: 0; margin: 0; }
+.belief li { font-size: 25px; color: #3f3f3f; line-height: 1.55; padding-left: 24px; position: relative; margin-bottom: 8px; }
+.belief li:last-child { margin-bottom: 0; }
+.belief li::before { content: "▸"; position: absolute; left: 0; color: #002598; font-weight: 700; }
+/* 四種來源逐列：最新一列高亮 */
+.matrix-table tr.is-new td { background: #F8FAFE; }
+.matrix-table tr.is-new td:first-child { box-shadow: inset 4px 0 0 #C49A36; }
+/* 小字說明分 bullet */
+.sub-bullets { list-style: none; padding: 0; margin: 6px 0 0; }
+.sub-bullets li { position: relative; padding-left: 26px; font-size: 23px; color: #3f3f3f; line-height: 1.5; margin-bottom: 4px; }
+.sub-bullets li::before { content: "—"; position: absolute; left: 0; color: #002598; font-weight: 700; }
+/* note-quote 壓縮避免溢出 */
+.tight .note-quote { font-size: 23px; padding: 16px 30px; }
+.tight .steps-box { margin-bottom: 16px; }
+.tight .def-text { margin-bottom: 16px; }
+/* P12 五項流程壓縮避免溢出 */
+.p12 .action-list { margin-top: 16px; }
+.p12 .action-list > li { padding: 16px 40px 16px 44px; margin-bottom: 14px; }
+.p12 .action-list .head { font-size: 26px; margin-bottom: 4px; }
+.p12 .sub-bullets li { font-size: 22px; margin-bottom: 0; }
+/* Escalation 判斷準則小框 */
+.judge-box { margin-top: 20px; background: #FBF3DF; border-left: 8px solid #C49A36; border-radius: 4px; padding: 18px 32px; font-size: 24px; color: #1a1a1a; line-height: 1.55; }
+.judge-box b { color: #9A7A2E; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <div class="cover-num">單元 3-4</div>
+  <div class="cover-divider"></div>
+  <div class="cover-title">衝突管理<br>辨識衝突來源，用建設性對話修復信任</div>
+  <div class="cover-author">林東慶｜資深策略顧問</div>
+</section>
+
+<!-- 2 衝突徵兆 -->
+<section class="slide">
+  <div class="tab">試想情境</div>
+  <h1 class="title">這三個徵兆出現，代表衝突正在發生</h1>
+
+  <ul class="action-list">
+    <li>
+      <div class="head">徵兆一　Finger Pointing</div>
+      <div class="desc">開始指著對方鼻子說「這都是你的責任」，雙方在做角色歸咎而不是問題拆解。</div>
+    </li>
+    <li>
+      <div class="head">徵兆二　內歸因語言變多</div>
+      <div class="desc">「你們團隊就是能力不夠」「他就是這種人」——把問題歸到個人特質，而不是行為與情境。</div>
+    </li>
+    <li>
+      <div class="head">徵兆三　開始拉幫結派</div>
+      <div class="desc">跑去找支援單位抱怨另一個團隊，找盟友、找站隊支持。</div>
+    </li>
+  </ul>
+
+  <div class="page-num">2 / 13</div>
+</section>
+
+<!-- 3 職場沒有永遠的敵人 -->
+<section class="slide">
+  <div class="tab">前提認知</div>
+  <h1 class="title">職場上沒有永遠的敵人，衝突要積極解決</h1>
+
+  <div class="def-label">前提</div>
+  <div class="belief">
+    <ul>
+      <li>職場講的是專業與利益，不是私人關係——不會有永遠的敵人</li>
+      <li>把過往情節當作歷史，未來的權重放更多；職場衝突要積極、主動解決</li>
+    </ul>
+  </div>
+
+  <div class="note-quote">
+    衝突要積極、主動解決——因為這些壓力的本質，是用比較激烈的方式在尋找「未來更大的利益解方」。
+  </div>
+
+  <div class="page-num">3 / 13</div>
+</section>
+
+<!-- 4 四種來源 · 認知型 -->
+<section class="slide">
+  <div class="tab">方法論</div>
+  <h1 class="title">先診斷衝突，再處理衝突——四種來源</h1>
+  <table class="matrix-table">
+    <thead><tr><th>類型</th><th>根本原因</th></tr></thead>
+    <tbody>
+      <tr class="is-new"><td>認知型</td><td>雙方專業或認知不同，對同一件事有不同判斷。例：業務想衝、風控想加更多控管</td></tr>
+    </tbody>
+  </table>
+  <div class="page-num">4 / 13</div>
+</section>
+
+<!-- 5 四種來源 · 加實質型 -->
+<section class="slide">
+  <div class="tab">方法論</div>
+  <h1 class="title">先診斷衝突，再處理衝突——四種來源</h1>
+  <table class="matrix-table">
+    <thead><tr><th>類型</th><th>根本原因</th></tr></thead>
+    <tbody>
+      <tr><td>認知型</td><td>雙方專業或認知不同，對同一件事有不同判斷</td></tr>
+      <tr class="is-new"><td>實質型</td><td>雙方目標或資源相衝，是同一塊餅要分配。我分給你，我就少了</td></tr>
+    </tbody>
+  </table>
+  <div class="page-num">5 / 13</div>
+</section>
+
+<!-- 6 四種來源 · 加價值型 -->
+<section class="slide">
+  <div class="tab">方法論</div>
+  <h1 class="title">先診斷衝突，再處理衝突——四種來源</h1>
+  <table class="matrix-table">
+    <thead><tr><th>類型</th><th>根本原因</th></tr></thead>
+    <tbody>
+      <tr><td>認知型</td><td>雙方專業或認知不同，對同一件事有不同判斷</td></tr>
+      <tr><td>實質型</td><td>雙方目標或資源相衝，是同一塊餅要分配</td></tr>
+      <tr class="is-new"><td>價值型</td><td>對「什麼叫對」有根本分歧。例：一方覺得該 120 分滿足客戶，一方覺得不該長期開掛</td></tr>
+    </tbody>
+  </table>
+  <div class="page-num">6 / 13</div>
+</section>
+
+<!-- 7 四種來源 · 加關係型 + 放大提醒 -->
+<section class="slide">
+  <div class="tab">方法論</div>
+  <h1 class="title">先診斷衝突，再處理衝突——四種來源</h1>
+  <table class="matrix-table">
+    <thead><tr><th>類型</th><th>根本原因</th></tr></thead>
+    <tbody>
+      <tr><td>認知型</td><td>雙方專業或認知不同，對同一件事有不同判斷</td></tr>
+      <tr><td>實質型</td><td>雙方目標或資源相衝，是同一塊餅要分配</td></tr>
+      <tr><td>價值型</td><td>對「什麼叫對」有根本分歧，價值觀不同</td></tr>
+      <tr class="is-new"><td>關係型</td><td>歷史積累的不信任或情緒、刻板印象，在壓力下爆發</td></tr>
+    </tbody>
+  </table>
+  <div class="note-quote" style="font-size:24px; padding:18px 32px; margin-top:18px;">
+    關係型衝突不是錦上添花，是<b>火上加油</b>——一旦對某人有刻板印象，其他三類衝突都會被放大。
+  </div>
+  <div class="page-num">7 / 13</div>
+</section>
+
+<!-- 8 4A 方法論（原 P6） -->
+<section class="slide tight">
+  <div class="tab">方法論</div>
+  <h1 class="title">01｜4A 步驟　 — 展開衝突後對話的四個動作</h1>
+
+  <div class="def-label">核心信念</div>
+  <div class="belief">
+    <ul>
+      <li>修復衝突需要結構，不只是誠意</li>
+      <li>4A 是一個對話流程，從「承認」開始，到「行動」結束</li>
+    </ul>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-label">4A 步驟</div>
+    <ul class="steps-list">
+      <li><b>A　Acknowledge 承認</b>　承認兩者之間存在差異，這個衝突確實存在</li>
+      <li><b>A　Apologize 同理</b>　對「你有這個感受」表達歉意，不是對被指責的內容認錯</li>
+      <li><b>A　Agree 同意</b>　一起分析衝突根源，同意一個解決方案，並確認可行性</li>
+      <li><b>A　Action 行動</b>　落實解決方案，下次互動時回頭檢視落實程度</li>
+    </ul>
+  </div>
+
+  <div class="note-quote">
+    承認最先，因為人常被「負面」二字嚇到，不敢承認衝突。但衝突的本質，只是一次比較強烈的意見交換。
+  </div>
+
+  <div class="page-num">8 / 13</div>
+</section>
+
+<!-- 9 針對不同類型如何同理與尋解（新增） -->
+<section class="slide">
+  <div class="tab">方法論</div>
+  <h1 class="title">先同理感受，再針對「類型」一起尋解</h1>
+
+  <div class="def-label">同理 ≠ 認錯</div>
+  <div class="def-text">對方指著你說「你們團隊能力不夠」，第一步不是道歉認錯，而是：「我聽到你的意見了，對你有這樣的感受我很抱歉，那我們能不能展開來談談真實狀況？」同理完，再依衝突類型找解方。</div>
+
+  <table class="matrix-table">
+    <thead><tr><th>衝突類型</th><th>同理之後，怎麼一起尋解</th></tr></thead>
+    <tbody>
+      <tr><td>認知型</td><td>進行認知對齊，把雙方的專業判斷攤開談清楚</td></tr>
+      <tr><td>實質型</td><td>進入談判，想辦法把餅做大、不要落入零和（談判單元會深入）</td></tr>
+      <tr><td>價值型</td><td>讓彼此的價值觀外顯、互相理解，不一定要彼此同意</td></tr>
+      <tr><td>關係型</td><td>多製造一些接觸，慢慢調整彼此的刻板印象</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-num">9 / 13</div>
+</section>
+
+<!-- 10 BIC 方法論（原 P8） -->
+<section class="slide tight">
+  <div class="tab">方法論</div>
+  <h1 class="title">02｜BIC 模型　 — 給建設性回饋的三段語法</h1>
+
+  <div class="def-label">核心信念</div>
+  <div class="belief">
+    <ul>
+      <li>不要用內歸因的語言指著別人鼻子說「都是你的錯」，這對事情沒幫助</li>
+      <li>用 BIC 三段語法：談行為、不談人格，語言上盡量不用「你」這個字</li>
+    </ul>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-label">BIC 三段</div>
+    <ul class="steps-list">
+      <li><b>B　Behavior 行為</b>　之前有什麼具體、客觀的行為發生</li>
+      <li><b>I　Impact 影響</b>　這個行為對團隊或工作產生了什麼影響</li>
+      <li><b>C　Change 改變</b>　希望這個行為有怎樣的改變</li>
+    </ul>
+  </div>
+
+  <div class="note-quote">
+    給回饋前，先規劃好對話、只專注一兩個議題，把焦點放在行為上。
+  </div>
+
+  <div class="page-num">10 / 13</div>
+</section>
+
+<!-- 11 Escalation & Reset（原 P11，擴充） -->
+<section class="slide tight">
+  <div class="tab">方法論</div>
+  <h1 class="title">03｜Escalation ＆ Reset　 — 當溝通走不下去的最後一步</h1>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-card-header">Escalation　升級報告</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">針對事情，不是針對人</div>
+        <div class="tool-card-desc">怎麼報告，會影響主管怎麼看你。報告「實質型的分配問題討論三次沒共識」，而不是「那個人很差」。經驗豐富的主管會看出，人與人之間多半雙方都有責任。</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-header">Reset　重新訂定規則</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">不是和解，是重設基準點</div>
+        <div class="tool-card-desc">都溝通過、也跟主管報告過、重複很多次了。職場資源有限、不是你個人的事，要往下一階段前進——把過去交代清楚，重新訂一份新的合作規則，從現在算起。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="judge-box">
+    <b>何時升級：</b>同樣的方法試過兩、三次仍走不下去，才升級；升級後真的解決了，記得再訂一份 Reset 之後的新規則。
+  </div>
+
+  <div class="note-quote" style="margin-top:20px;">
+    最好的衝突修復，是「棋逢敵手」——雙方都願意用建設性心態處理。沒有的時候，Escalation 與 Reset 是你的最後工具。
+  </div>
+
+  <div class="page-num">11 / 13</div>
+</section>
+
+<!-- 12 課後行動建議（原 P12） -->
+<section class="slide p12">
+  <div class="tab">課後行動建議</div>
+  <h1 class="title">遇到衝突時，這個流程依序跑一次</h1>
+
+  <ul class="action-list">
+    <li>
+      <div class="head">1.　評估衝突類型</div>
+      <ul class="sub-bullets"><li>認知型？實質型？價值型？關係型？診斷清楚再出手</li></ul>
+    </li>
+    <li>
+      <div class="head">2.　穩住自己、設計對話</div>
+      <ul class="sub-bullets"><li>不要第一時間退化成幼兒反應，先設計好怎麼開啟對話</li></ul>
+    </li>
+    <li>
+      <div class="head">3.　原諒對方再開啟對話</div>
+      <ul class="sub-bullets"><li>把心態調成「我們是戰友，不是敵人」，衝突是利益綁定下的挑戰，不是個人恩怨</li></ul>
+    </li>
+    <li>
+      <div class="head">4.　走完 4A ＋ BIC 對話</div>
+      <ul class="sub-bullets"><li>Acknowledge → Apologize → Agree → Action，並用 BIC 給建設性回饋</li></ul>
+    </li>
+    <li>
+      <div class="head">5.　判斷是否升級／重置</div>
+      <ul class="sub-bullets"><li>試了兩三次仍走不下去，準備 Escalation 或 Reset</li></ul>
+    </li>
+  </ul>
+
+  <div class="page-num">12 / 13</div>
+</section>
+
+<!-- 13 學習重點（敘事性小字） -->
+<section class="slide">
+  <div class="tab">學習重點</div>
+  <h1 class="title">本單元的四個關鍵收斂</h1>
+
+  <ul class="bullets">
+    <li>先診斷衝突類型，再選擇處理工具
+      <ul><li>同樣是衝突，認知、實質、價值、關係四種來源的解法天差地遠；診斷錯了，越用力越往反方向走，而關係型還會替其他三類火上加油</li></ul>
+    </li>
+    <li>4A 是衝突後對話的標準流程
+      <ul><li>先承認衝突存在，再同理對方的感受（不是認錯），接著一起分析根源、約定具體行動與追蹤——順序錯了，對方只會覺得你在敷衍</li></ul>
+    </li>
+    <li>BIC 用三段語法給建設性回饋
+      <ul><li>把「你怎麼又這樣」換成談行為、談影響、談期待的改變；少了一個「你」字，對方才聽得進去、願意往下談</li></ul>
+    </li>
+    <li>真的走不下去，Escalation ＆ Reset 是最後工具
+      <ul><li>升級時針對事情而非人，主管才看得清；試了兩三次仍無解，就重訂一份新規則，把有限的資源帶往下一個階段</li></ul>
+    </li>
+  </ul>
+
+  <div class="page-num">13 / 13</div>
+</section>
+
+</div>
+
+<script>
+function scaleStage() {
+  const stage = document.getElementById('stage');
+  const scale = Math.min(window.innerWidth / 1920, 1);
+  stage.style.transform = 'scale(' + scale + ')';
+  document.body.style.height = (stage.offsetHeight * scale) + 'px';
+}
+window.addEventListener('load', scaleStage);
+window.addEventListener('resize', scaleStage);
+document.fonts && document.fonts.ready.then(scaleStage);
+
+/* 嵌入遙控：審核頁用 postMessage 控制只顯示某一頁。正常開啟（無 ?embed）不受影響 */
+let embedMode = location.search.indexOf('embed') !== -1;
+function showOnly(page) {
+  embedMode = true;
+  const arr = Array.from(document.querySelectorAll('.slide'));
+  arr.forEach((s, i) => { s.style.display = (i === page - 1) ? '' : 'none'; });
+  scaleStage();
+}
+window.addEventListener('message', function (e) {
+  const d = e.data || {};
+  if (d.type === 'goto' && d.page) showOnly(d.page);
+});
+if (embedMode) window.addEventListener('load', function () { showOnly(1); });
+</script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>單元 3-1 為什麼現在還要學溝通</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* 3-1 專用新元件（不動共用 styles.css，避免影響其他單元） */
+.callout-gold {
+  background: #FBF3DF; border-left: 8px solid #C49A36;
+  padding: 22px 34px; border-radius: 4px; font-size: 27px;
+  color: #1a1a1a; line-height: 1.6;
+}
+.callout-gold strong { color: #9A7A2E; }
+.sub-bullets { list-style: none; padding: 0; margin: 10px 0 0; }
+.sub-bullets li { position: relative; padding-left: 26px; font-size: 24px; color: #3f3f3f; line-height: 1.6; margin-bottom: 8px; }
+.sub-bullets li::before { content: "—"; position: absolute; left: 0; color: #002598; font-weight: 700; }
+/* P2 課程溝通場景預覽 */
+.scenario-strip { margin-top: 24px; background: #F5F7FB; border: 1px solid #dde3ef; border-radius: 6px; padding: 22px 30px; }
+.scenario-label { font-size: 22px; font-weight: 700; color: #002598; margin-bottom: 14px; }
+.scenario-flow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.scenario-pill { background: #fff; border: 1px solid #c8d2e6; border-radius: 30px; padding: 10px 22px; font-size: 23px; color: #1a1a1a; font-weight: 500; }
+.scenario-arrow { color: #b0bcd6; font-size: 24px; }
+.scenario-end { background: #fff; color: #002598; border: 1.5px solid #002598; border-radius: 30px; padding: 10px 24px; font-size: 23px; font-weight: 700; }
+/* P12 由上而下三個長方框 */
+.mstack { display: flex; flex-direction: column; gap: 22px; margin-top: 36px; }
+.mbar { display: flex; align-items: center; gap: 34px; background: #fff; border: 2px solid #c8d2e6; border-radius: 8px; padding: 30px 44px; }
+.mbar.is-top { border-color: #002598; border-width: 2px; background: #F8FAFE; }
+.mbar .mbar-title { flex: 0 0 280px; font-size: 34px; font-weight: 900; color: #002598; }
+.mbar .mbar-desc { font-size: 26px; color: #3f3f3f; line-height: 1.6; }
+.mbar .mbar-desc .hl { background: #FBF3DF; font-weight: 700; color: #1a1a1a; padding: 2px 6px; }
+/* P13 軸標 */
+.axis-ends { font-size: 19px; color: #8a93a8; }
+/* P15 四單元方法論 */
+.method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 36px; }
+.method-col { background: #fff; border: 1px solid #dde3ef; border-top: 6px solid #002598; border-radius: 6px; padding: 26px 24px 30px; }
+.method-col .mc-ch { font-size: 20px; color: #C49A36; font-weight: 700; margin-bottom: 4px; }
+.method-col .mc-name { font-size: 27px; font-weight: 700; color: #1a1a1a; margin-bottom: 18px; line-height: 1.35; min-height: 74px; }
+.method-col ul { list-style: none; padding: 0; margin: 0; }
+.method-col li { font-size: 23px; color: #3f3f3f; line-height: 1.5; padding: 9px 0; border-top: 1px solid #eef0f3; }
+.method-col li:first-child { border-top: 0; }
+/* P13 兩軸地圖：比照老師原版（縱軸攻心法、橫軸攻城法，較多/較少分置兩端，附軸線與箭頭） */
+.qmap { display: grid; grid-template-columns: 96px 64px 1fr 1fr; grid-template-rows: 1fr 1fr 42px 46px; height: 700px; margin-top: 18px; }
+.qmap-yname { grid-area: 1 / 1 / 3 / 2; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #002598; letter-spacing: 2px; }
+.qmap-ymore, .qmap-yless { position: relative; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #3f3f3f; border-right: 2px solid #3b6fd4; }
+.qmap-ymore { grid-area: 1 / 2 / 2 / 3; }
+.qmap-yless { grid-area: 2 / 2 / 3 / 3; }
+.qmap-ymore::before { content: ""; position: absolute; right: -7px; top: -3px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 11px solid #3b6fd4; }
+.qmap-c1 { grid-area: 2 / 3 / 3 / 4; }
+.qmap-c2 { grid-area: 2 / 4 / 3 / 5; }
+.qmap-c3 { grid-area: 1 / 3 / 2 / 4; }
+.qmap-c4 { grid-area: 1 / 4 / 2 / 5; }
+.qmap-xless, .qmap-xmore { position: relative; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; font-size: 24px; color: #3f3f3f; border-top: 2px solid #3b6fd4; }
+.qmap-xless { grid-area: 3 / 3 / 4 / 4; }
+.qmap-xmore { grid-area: 3 / 4 / 4 / 5; }
+.qmap-xmore::after { content: ""; position: absolute; right: -3px; top: -7px; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid #3b6fd4; }
+.qmap-xname { grid-area: 4 / 3 / 5 / 5; text-align: center; font-size: 28px; font-weight: 700; color: #002598; letter-spacing: 2px; padding-top: 4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <div class="cover-num">單元 3-1</div>
+  <div class="cover-divider"></div>
+  <div class="cover-title">為什麼現在還要學溝通<br>AI 時代的解讀落差與跨世代協作挑戰</div>
+  <div class="cover-author">林東慶｜資深策略顧問</div>
+</section>
+
+<!-- 2 兩大挑戰 -->
+<section class="slide">
+  <div class="tab">未來五年</div>
+  <h1 class="title">新時代職場的兩大挑戰，把溝通從軟實力推上前線</h1>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-card-header">挑戰一　AI 帶來的能力轉型</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">Reskill ＋ Upskill</div>
+        <ul class="sub-bullets">
+          <li>AI 加入職場，每個人的能力組合都會被重組</li>
+          <li>把腦袋裡的意思準確傳達，從直覺變成專業</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-header">挑戰二　跨世代並存</div>
+      <div class="tool-card-body">
+        <div class="tool-card-en">Multi-Generation Workplace</div>
+        <ul class="sub-bullets">
+          <li>服務年限延長，嬰兒潮、X、Y、Z 世代同時在職場</li>
+          <li>彼此的溝通頻道不同，靠默契已經行不通</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout-gold">這裡講的溝通，<strong>不是話術，而是從管理的角度</strong>重新看待這件事——它已經是一種管理能力。</div>
+
+  <div class="scenario-strip">
+    <div class="scenario-label">本課程會帶你經歷的溝通場景</div>
+    <div class="scenario-flow">
+      <span class="scenario-pill">基礎溝通</span>
+      <span class="scenario-arrow">›</span>
+      <span class="scenario-pill">專案式溝通</span>
+      <span class="scenario-arrow">›</span>
+      <span class="scenario-pill">衝突後溝通</span>
+      <span class="scenario-arrow">›</span>
+      <span class="scenario-pill">談判式溝通</span>
+      <span class="scenario-arrow">›</span>
+      <span class="scenario-end">收斂回自我檢視與敘事</span>
+    </div>
+  </div>
+
+  <div class="page-num">2 / 16</div>
+</section>
+
+<!-- 3 AI 時代的三個洞察 -->
+<section class="slide">
+  <div class="tab">挑戰一　AI 時代</div>
+  <h1 class="title">三件事讓你重新看見溝通的本質</h1>
+
+  <ul class="action-list">
+    <li>
+      <div class="head">Prompt Engineering</div>
+      <ul class="sub-bullets">
+        <li>同一句話，AI 的回覆完全不同</li>
+        <li>大眾第一次意識到：同一句話有這麼多種解讀方式</li>
+      </ul>
+    </li>
+    <li>
+      <div class="head">Context Engineering</div>
+      <ul class="sub-bullets">
+        <li>上文、下文夾在一起，現在講的這件事才會清晰</li>
+        <li>脈絡是溝通的隱形地基</li>
+      </ul>
+    </li>
+    <li>
+      <div class="head">對話會被記錄</div>
+      <ul class="sub-bullets">
+        <li>會議都被記下來變文本，記錄成本極低</li>
+        <li>過去玄之又玄的溝通攤開來檢視會很糗，Yes/No、Either/Or 的精準溝通會越來越多</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="page-num">3 / 16</div>
+</section>
+
+<!-- 4 四世代對「做完」的理解 -->
+<section class="slide">
+  <div class="tab">挑戰二　跨世代</div>
+  <h1 class="title">同樣一句「這件事做完了嗎」，四個世代有四種理解</h1>
+
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>世代</th>
+        <th>他們以為的「做完」</th>
+        <th>對應的溝通習慣</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>嬰兒潮（60+）</td>
+        <td>主管當面確認才算</td>
+        <td>跑到主管面前，當面看主管讀完點頭</td>
+      </tr>
+      <tr>
+        <td>X 世代（45-60）</td>
+        <td>文件留底、目標達成</td>
+        <td>Email 確認、檔案留存（從非電子化跨進電子化的一代）</td>
+      </tr>
+      <tr>
+        <td>Y 世代（30-45）</td>
+        <td>我有我的方法、做完就好</td>
+        <td>自我詮釋，「做完」與「做好」之間的落差會出現</td>
+      </tr>
+      <tr>
+        <td>Z 世代（15-30）</td>
+        <td>按字面意義解讀</td>
+        <td>非即時溝通；依自我價值排權重；「聯繫客戶」＝發了訊息就算</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-num">4 / 16</div>
+</section>
+
+<!-- 5 沒辦法靠默契 -->
+<section class="slide">
+  <div class="tab">為什麼這件事重要</div>
+  <h1 class="title">這個時代的溝通，沒辦法再靠「默契」進行</h1>
+
+  <div class="def-label">核心洞察</div>
+  <div class="principle-box">
+    <ul class="principle-list">
+      <li style="font-size:27px; color:#3f3f3f; line-height:1.7; margin-bottom:16px;">
+        <strong class="h-gold">過去</strong>：溝通是「我們是不是說得上話」這種<span class="highlight">模糊的軟實力</span>，靠才華、靠默契。
+      </li>
+      <li style="font-size:27px; color:#3f3f3f; line-height:1.7;">
+        <strong class="h-blue">未來五年</strong>：它必須升級成<span class="highlight">有專業框架的韌實力</span>，可被訓練、可被驗證、可看出高低強弱。
+      </li>
+    </ul>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-label">三件事在同時發生</div>
+    <ul class="steps-list">
+      <li>跨世代對「做完」「確認」「衝突」的定義各不相同</li>
+      <li>權威式（嬰兒潮）、說教式（Y 世代主管）、神威感（Z 世代看前輩）並存</li>
+      <li>同樣的話，被不同世代解讀後會走向完全不同的結果</li>
+    </ul>
+  </div>
+
+  <div class="callout-gold">結論：溝通不能再靠默契，必須靠框架——這也是為什麼<strong>軟實力正在升級為韌實力</strong>。</div>
+
+  <div class="page-num">5 / 16</div>
+</section>
+
+<!-- 6 Z 世代數據 -->
+<section class="slide">
+  <div class="tab">研究數據</div>
+  <h1 class="title">Z 世代的溝通樣貌：文字優先、非即時、社交焦慮</h1>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">25%</div>
+      <div class="stat-label">從不接電話</div>
+      <div class="stat-source">想測試 Z 世代會不會接？打打看就知道</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">61%</div>
+      <div class="stat-label">偏好文字溝通</div>
+      <div class="stat-source">幾乎所有情境都優先選擇非即時的訊息</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">42%</div>
+      <div class="stat-label">社交場合會焦慮</div>
+      <div class="stat-source">社群連結看似很多，現實裡社恐其實更多</div>
+    </div>
+  </div>
+
+  <div class="bottom-note">數據來源：Uswitch 2024、Trinity College London 研究</div>
+  <div class="page-num">6 / 16</div>
+</section>
+
+<!-- 7 職涯五階段 · 階段1 -->
+<section class="slide">
+  <div class="tab">能力升級旅程</div>
+  <h1 class="title">溝通能力，伴隨你十多年的職涯五階段</h1>
+  <ul class="stage-list">
+    <li class="is-new">
+      <div class="stage-num">1</div>
+      <div class="stage-body">
+        <div class="stage-head">0–3 年｜完成自己的工作</div>
+        <div class="stage-desc">清晰釐清任務內容、做完之後還能講出明確的下一步。這已經是一種能力，不是基本動作。</div>
+      </div>
+    </li>
+  </ul>
+  <div class="page-num">7 / 16</div>
+</section>
+
+<!-- 8 職涯五階段 · 階段1-2 -->
+<section class="slide">
+  <div class="tab">能力升級旅程</div>
+  <h1 class="title">溝通能力，伴隨你十多年的職涯五階段</h1>
+  <ul class="stage-list">
+    <li>
+      <div class="stage-num">1</div>
+      <div class="stage-body">
+        <div class="stage-head">0–3 年｜完成自己的工作</div>
+        <div class="stage-desc">清晰釐清任務內容、做完之後還能講出明確的下一步。</div>
+      </div>
+    </li>
+    <li class="is-new">
+      <div class="stage-num">2</div>
+      <div class="stage-body">
+        <div class="stage-head">3–5 年｜主管敢給你挑戰性任務</div>
+        <div class="stage-desc">主管知道你只要多走一哩路就能完成，他願意為你背書，把更有亮點的事交給你。</div>
+      </div>
+    </li>
+  </ul>
+  <div class="page-num">8 / 16</div>
+</section>
+
+<!-- 9 職涯五階段 · 階段1-3 -->
+<section class="slide">
+  <div class="tab">能力升級旅程</div>
+  <h1 class="title">溝通能力，伴隨你十多年的職涯五階段</h1>
+  <ul class="stage-list">
+    <li>
+      <div class="stage-num">1</div>
+      <div class="stage-body">
+        <div class="stage-head">0–3 年｜完成自己的工作</div>
+        <div class="stage-desc">清晰釐清任務內容、做完之後還能講出明確的下一步。</div>
+      </div>
+    </li>
+    <li>
+      <div class="stage-num">2</div>
+      <div class="stage-body">
+        <div class="stage-head">3–5 年｜主管敢給你挑戰性任務</div>
+        <div class="stage-desc">主管願意為你背書，把更有亮點的事交給你。</div>
+      </div>
+    </li>
+    <li class="is-new">
+      <div class="stage-num">3</div>
+      <div class="stage-body">
+        <div class="stage-head">5–7 年｜無指揮權推進</div>
+        <div class="stage-desc">跨部門 PM、對客戶都是平行單位。沒有指揮權，要靠專業框架推動事情往前。</div>
+      </div>
+    </li>
+  </ul>
+  <div class="page-num">9 / 16</div>
+</section>
+
+<!-- 10 職涯五階段 · 階段1-4 -->
+<section class="slide">
+  <div class="tab">能力升級旅程</div>
+  <h1 class="title">溝通能力，伴隨你十多年的職涯五階段</h1>
+  <ul class="stage-list">
+    <li>
+      <div class="stage-num">1</div>
+      <div class="stage-body">
+        <div class="stage-head">0–3 年｜完成自己的工作</div>
+        <div class="stage-desc">清晰釐清任務內容、做完之後還能講出明確的下一步。</div>
+      </div>
+    </li>
+    <li>
+      <div class="stage-num">2</div>
+      <div class="stage-body">
+        <div class="stage-head">3–5 年｜主管敢給你挑戰性任務</div>
+        <div class="stage-desc">主管願意為你背書，把更有亮點的事交給你。</div>
+      </div>
+    </li>
+    <li>
+      <div class="stage-num">3</div>
+      <div class="stage-body">
+        <div class="stage-head">5–7 年｜無指揮權推進</div>
+        <div class="stage-desc">沒有指揮權，要靠專業框架推動事情往前。</div>
+      </div>
+    </li>
+    <li class="is-new">
+      <div class="stage-num">4</div>
+      <div class="stage-body">
+        <div class="stage-head">7–10 年｜取捨優先順序</div>
+        <div class="stage-desc">能判斷哪些事情有亮點、哪些事情該放下，對優先順序開始有話語權。</div>
+      </div>
+    </li>
+  </ul>
+  <div class="page-num">10 / 16</div>
+</section>
+
+<!-- 11 職涯五階段 · 階段1-5（全） -->
+<section class="slide">
+  <div class="tab">能力升級旅程</div>
+  <h1 class="title">溝通能力，伴隨你十多年的職涯五階段</h1>
+  <ul class="stage-list">
+    <li>
+      <div class="stage-num">1</div>
+      <div class="stage-body">
+        <div class="stage-head">0–3 年｜完成自己的工作</div>
+        <div class="stage-desc">釐清任務、做完還能講出下一步。</div>
+      </div>
+    </li>
+    <li>
+      <div class="stage-num">2</div>
+      <div class="stage-body">
+        <div class="stage-head">3–5 年｜主管敢給你挑戰性任務</div>
+        <div class="stage-desc">主管願意為你背書，把亮點交給你。</div>
+      </div>
+    </li>
+    <li>
+      <div class="stage-num">3</div>
+      <div class="stage-body">
+        <div class="stage-head">5–7 年｜無指揮權推進</div>
+        <div class="stage-desc">沒有指揮權，靠專業框架推動事情。</div>
+      </div>
+    </li>
+    <li>
+      <div class="stage-num">4</div>
+      <div class="stage-body">
+        <div class="stage-head">7–10 年｜取捨優先順序</div>
+        <div class="stage-desc">判斷亮點與取捨，對優先順序有話語權。</div>
+      </div>
+    </li>
+    <li class="is-new">
+      <div class="stage-num">5</div>
+      <div class="stage-body">
+        <div class="stage-head">10+ 年｜建立敘事</div>
+        <div class="stage-desc">能描述自己的價值觀、願景、未來藍圖，影響更多利害關係人為這個敘事工作。</div>
+      </div>
+    </li>
+  </ul>
+  <div class="page-num">11 / 16</div>
+</section>
+
+<!-- 12 初級 → 中級 → 高級大人（由上而下三框） -->
+<section class="slide">
+  <div class="tab">溝通的升級訓練</div>
+  <h1 class="title">從初級大人，一路熟練到高級大人</h1>
+
+  <div class="mstack">
+    <div class="mbar">
+      <div class="mbar-title">初級大人</div>
+      <div class="mbar-desc">能<span class="hl">完成自己的工作</span>、交付清晰的成果。</div>
+    </div>
+    <div class="mbar">
+      <div class="mbar-title">中級大人</div>
+      <div class="mbar-desc">熟練使用<span class="hl">專業框架</span>，能在沒有指揮權的情境推進事情。</div>
+    </div>
+    <div class="mbar is-top">
+      <div class="mbar-title">高級大人</div>
+      <div class="mbar-desc">能在最困難的情境裡，用<span class="hl">敘事、談判、衝突修復</span>承接挑戰。</div>
+    </div>
+  </div>
+
+  <div class="callout-gold" style="margin-top:30px;">差別的最大關鍵：<strong>對溝通框架的熟練度</strong>。本課程就是把這套框架交給你。</div>
+  <div class="page-num">12 / 16</div>
+</section>
+
+<!-- 13 兩軸矩陣 -->
+<section class="slide">
+  <div class="tab">課程地圖</div>
+  <h1 class="title">兩軸交叉：四種職場溝通情境，對應四個章節</h1>
+
+  <div class="qmap">
+    <div class="qmap-yname">攻心法</div>
+    <div class="qmap-ymore">較多</div>
+    <div class="qmap-yless">較少</div>
+
+    <div class="q-cell qmap-c3">
+      <div class="q-num">03</div>
+      <div class="q-title">衝突管理</div>
+      <div class="q-desc">處理對人的修復，比較多人的成分</div>
+    </div>
+    <div class="q-cell qmap-c4">
+      <div class="q-num">04</div>
+      <div class="q-title">高階溝通 — 談判</div>
+      <div class="q-desc">同時挑戰人與事，最高階的應用</div>
+    </div>
+    <div class="q-cell qmap-c1">
+      <div class="q-num">01</div>
+      <div class="q-title">基礎溝通心法</div>
+      <div class="q-desc">寫在血液裡的底層技術</div>
+    </div>
+    <div class="q-cell qmap-c2">
+      <div class="q-num">02</div>
+      <div class="q-title">專案管理式溝通</div>
+      <div class="q-desc">平行單位無指揮權推進</div>
+    </div>
+
+    <div class="qmap-xless">較少</div>
+    <div class="qmap-xmore">較多</div>
+    <div class="qmap-xname">攻城法</div>
+  </div>
+
+  <div class="page-num">13 / 16</div>
+</section>
+
+<!-- 14 軟實力升級韌實力 -->
+<section class="slide">
+  <div class="tab">本單元核心</div>
+  <h1 class="title">軟實力，正在升級為韌實力</h1>
+
+  <div class="def-label">為什麼這件事很重要</div>
+  <div class="principle-box">
+    <ul class="principle-list">
+      <li style="font-size:27px; color:#3f3f3f; line-height:1.7; margin-bottom:16px;">
+        <strong class="h-gold">過去</strong>：溝通靠才華、靠 MBTI、靠是不是「會說話的人」。
+      </li>
+      <li style="font-size:27px; color:#3f3f3f; line-height:1.7;">
+        <strong class="h-blue">未來五年</strong>：它會被視為可被訓練、可被驗證、可看出高低強弱的職業能力。
+      </li>
+    </ul>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-label">韌實力的三個特徵</div>
+    <ul class="steps-list">
+      <li>可訓練：用框架練習，不靠天生</li>
+      <li>可驗證：他人能看出你的溝通強弱</li>
+      <li>可累積：每一次練習都留存，變成肌肉記憶</li>
+    </ul>
+  </div>
+
+  <div class="callout-gold">這是一份可以相伴你十年以上的能力，投入時間練它，比學任何單一技術都划算。</div>
+
+  <div class="page-num">14 / 16</div>
+</section>
+
+<!-- 15 四個單元的方法論 -->
+<section class="slide">
+  <div class="tab">課程方法論總覽</div>
+  <h1 class="title">四個單元，各自要帶你練的溝通方法論</h1>
+
+  <div class="method-grid">
+    <div class="method-col">
+      <div class="mc-ch">單元 3-2</div>
+      <div class="mc-name">基礎溝通心法</div>
+      <ul>
+        <li>Closed Loop</li>
+        <li>SBAR</li>
+        <li>LISTEN</li>
+        <li>DoD</li>
+      </ul>
+    </div>
+    <div class="method-col">
+      <div class="mc-ch">單元 3-3</div>
+      <div class="mc-name">無指揮權推進</div>
+      <ul>
+        <li>DACI 決策框架</li>
+        <li>Pre-Wire</li>
+        <li>Decision Log</li>
+      </ul>
+    </div>
+    <div class="method-col">
+      <div class="mc-ch">單元 3-4</div>
+      <div class="mc-name">衝突管理</div>
+      <ul>
+        <li>4A 步驟</li>
+        <li>BIC 模型</li>
+        <li>Escalation ＆ Reset</li>
+      </ul>
+    </div>
+    <div class="method-col">
+      <div class="mc-ch">單元 3-5</div>
+      <div class="mc-name">談判式溝通</div>
+      <ul>
+        <li>談判三階段</li>
+        <li>Position Table</li>
+        <li>BATNA</li>
+        <li>讓步原則</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bottom-note">每一個方法都是一個可以立即執行的指令；最後收斂回自我檢視與敘事。</div>
+  <div class="page-num">15 / 16</div>
+</section>
+
+<!-- 16 單元學習重點 -->
+<section class="slide">
+  <div class="tab">單元學習重點</div>
+  <h1 class="title">本單元的四個關鍵收斂</h1>
+
+  <ul class="bullets">
+    <li>未來五年職場的兩大挑戰
+      <ul><li>AI 帶來的能力轉型 ＋ 服務年限拉長帶來的跨世代協作</li></ul>
+    </li>
+    <li>同一句話、同一個任務，四個世代有四種解讀
+      <ul><li>嬰兒潮、X、Y、Z 對「做完」與「確認」的定義完全不同</li></ul>
+    </li>
+    <li>溝通從軟實力升級為韌實力
+      <ul><li>可訓練、可驗證、可累積，是伴隨十年職涯的職業能力</li></ul>
+    </li>
+    <li>本課程四章節地圖
+      <ul><li>基礎心法、專案管理式、衝突管理、談判，最後收斂到自我檢視與敘事</li></ul>
+    </li>
+  </ul>
+
+  <div class="page-num">16 / 16</div>
+</section>
+
+</div>
+
+<script>
+function scaleStage() {
+  const stage = document.getElementById('stage');
+  const scale = Math.min(window.innerWidth / 1920, 1);
+  stage.style.transform = 'scale(' + scale + ')';
+  document.body.style.height = (stage.offsetHeight * scale) + 'px';
+}
+window.addEventListener('load', scaleStage);
+window.addEventListener('resize', scaleStage);
+document.fonts && document.fonts.ready.then(scaleStage);
+
+/* 嵌入遙控：審核頁用 postMessage 控制只顯示某一頁。正常開啟（無 ?embed）不受影響 */
+let embedMode = location.search.indexOf('embed') !== -1;
+function showOnly(page) {
+  embedMode = true;
+  const arr = Array.from(document.querySelectorAll('.slide'));
+  arr.forEach((s, i) => { s.style.display = (i === page - 1) ? '' : 'none'; });
+  scaleStage();
+}
+window.addEventListener('message', function (e) {
+  const d = e.data || {};
+  if (d.type === 'goto' && d.page) showOnly(d.page);
+});
+if (embedMode) window.addEventListener('load', function () { showOnly(1); });
+</script>
+</body>
+</html>
